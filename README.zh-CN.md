@@ -52,7 +52,7 @@ OctoCheck/
     ├── 05-roadmap-and-specs.md       # 排序原则 + spec 写作错误自查表
     ├── 06-adversarial-review.md      # 双轨审查、有界任务铁律
     ├── 07-impl-handoff.md            # IMPL-PROMPT 结构与打磨清单
-    └── pitfalls.md                   # 24 条实测踩坑与规避法
+    └── pitfalls.md                   # 25 条实测踩坑与规避法
 ```
 
 ## 设计说明

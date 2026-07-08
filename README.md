@@ -52,7 +52,7 @@ OctoCheck/
     ├── 05-roadmap-and-specs.md       # Ordering principles + spec-writing error checklist
     ├── 06-adversarial-review.md      # Double-track review, bounded-task iron rule
     ├── 07-impl-handoff.md            # IMPL-PROMPT structure and polish checklist
-    └── pitfalls.md                   # 24 field-tested pitfalls with mitigations
+    └── pitfalls.md                   # 25 field-tested pitfalls with mitigations
 ```
 
 ## Design notes
