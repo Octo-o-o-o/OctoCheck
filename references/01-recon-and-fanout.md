@@ -9,8 +9,8 @@
 3. **宣称层采集**（三层对账的第一层）：PRD、README、营销/售前材料、能力矩阵/roadmap。逐份提取"核心价值主张"（一句话，后续所有评估用它校准）与可核验的量化宣称（"18 个内置 agent"这类数字必须列入核验清单）。注意 PRD 的更新时间——过时的 PRD 本身就是发现（"产品自我叙事落后于实现"）。
 4. **客观信号**：
    ```bash
-   # 各模块代码量（排除测试）
-   for d in src/<modules>/*/; do n=$(find "$d" -name "*.ts*" -o -name "*.css" | grep -v __tests__ | xargs wc -l 2>/dev/null | tail -1 | awk '{print $1}'); echo "$n $d"; done | sort -rn
+   # 各模块代码量（排除测试）。注意：不要用 `xargs wc -l | tail -1` 取 total——文件数超过 xargs 单批上限时会分批调用 wc，tail 只拿到最后一批，大模块会被严重低估
+   for d in src/<modules>/*/; do n=$(find "$d" \( -name "*.ts" -o -name "*.tsx" -o -name "*.css" \) -not -path "*__tests__*" -print0 | xargs -0 cat 2>/dev/null | wc -l | tr -d ' '); echo "$n $d"; done | sort -rn
    # 近 60 天各模块 git 热力
    git log --since="60 days ago" --name-only --pretty=format: -- src/<modules>/ | grep "^src/" | cut -d/ -f3 | sort | uniq -c | sort -rn
    ```
@@ -70,9 +70,9 @@ final message 只给 ≤10 行摘要：模块一句话定位 + 3 个最重要发
 - 首次启动之旅（逐步判定 ✅顺畅/⚠️摩擦/❌断点，**摩擦点统一编号 J-xx**——这是全工程的追溯骨架）
 - "首次价值时刻最少步数"表（每条核心能力：路径/步数/判定）
 - 日常动线（晨间/高频任务/收尾，逐步判定）
-- **官方场景对账**：把宣称层的验收场景在当前实现里逐步走一遍（宣称↔实现↔体验三层对账的核心呈现）
+- **官方场景对账**：把宣称层的验收场景在当前实现里逐步走一遍（宣称↔实现↔体验三层对账的核心呈现）；宣称有但实现缺失/名存实亡的核心能力**统一编号 G-xx**（后续阶段发现的缺失同样递增登记）
 - 模块间流转地图（handoff 网络图 + 结构判读：入向/出向是否对称——"产出回流断层"这类系统性判断从这里浮现）
-- 文末：J 编号全清单表（供后续所有文档回链）
+- 文末：J 编号全清单表 + G 编号清单表（供后续所有文档回链）
 
 ## 1.5 阶段完成标准
 
